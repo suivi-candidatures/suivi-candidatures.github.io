@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon Suivi Pro — Mon suivi de candidatures</title>
+<meta name="description" content="Ton suivi de candidatures étudiantes : employeurs contactés, statuts, relances au bon moment.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fb; color: #14213d; }
+  header { display: flex; align-items: center; gap: 12px; padding: 18px 20px; max-width: 960px; margin: 0 auto; }
+  .logo { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #7a1f3d, #a4133c); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; }
+  .brand { font-weight: 800; font-size: 20px; }
+  .brand small { display: block; font-weight: 500; font-size: 13px; color: #5b6b8c; }
+  main { max-width: 960px; margin: 0 auto; padding: 8px 20px 40px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .stat { background: #fff; border-radius: 18px; padding: 18px; box-shadow: 0 2px 10px rgba(20,33,61,.06); }
+  .stat b { font-size: 28px; display: block; }
+  .stat span { color: #5b6b8c; font-size: 14px; }
+  .card { background: #fff; border-radius: 24px; padding: 26px; box-shadow: 0 2px 10px rgba(20,33,61,.06); margin-bottom: 18px; }
+  h2 { font-size: 20px; margin-bottom: 14px; }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 14px 0 6px; }
+  input, select, textarea { width: 100%; padding: 12px 14px; border: 1.5px solid #d5ddef; border-radius: 12px; font-size: 16px; font-family: inherit; background: #fbfcff; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+  .btn { background: #a4133c; color: #fff; border: 0; border-radius: 999px; padding: 13px 26px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 18px; }
+  .btn.secondary { background: #eef2fa; color: #35507f; }
+  .item { border: 1.5px solid #e3eaf6; border-radius: 18px; padding: 18px; margin-bottom: 12px; }
+  .item h3 { font-size: 17px; }
+  .item .meta { color: #5b6b8c; font-size: 14px; margin-top: 4px; line-height: 1.5; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-top: 8px; }
+  .b-envoyee { background: #e8eefb; color: #35507f; }
+  .b-relance { background: #fdeeda; color: #9a5b00; }
+  .b-entretien { background: #e2f5e9; color: #177245; }
+  .b-refus { background: #fde7ec; color: #a4133c; }
+  .b-acceptee { background: #d9f2e2; color: #0d6e3f; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .actions button { border: 0; border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600; cursor: pointer; background: #eef2fa; color: #35507f; }
+  .actions button.danger { background: #fde7ec; color: #a4133c; }
+  .empty { color: #7a89a8; line-height: 1.6; }
+  .note { color: #7a89a8; font-size: 13.5px; margin-top: 12px; line-height: 1.55; }
+  footer { text-align: center; color: #7a89a8; font-size: 14px; padding: 10px 20px 40px; }
+  footer a { color: #35507f; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">💼</div>
+  <div class="brand">Mon Suivi Pro<small>Ton suivi de candidatures, gratuit</small></div>
+</header>
+<main>
+  <div class="stats">
+    <div class="stat"><b id="st-total">0</b><span>candidatures</span></div>
+    <div class="stat"><b id="st-attente">0</b><span>en attente</span></div>
+    <div class="stat"><b id="st-relances">0</b><span>relances à faire</span></div>
+    <div class="stat"><b id="st-entretiens">0</b><span>entretiens</span></div>
+  </div>
+
+  <section class="card">
+    <h2>➕ Ajouter une candidature</h2>
+    <form id="add-form">
+      <div class="row">
+        <div>
+          <label for="entreprise">Entreprise *</label>
+          <input id="entreprise" required placeholder="Ex. : Boulangerie Martin">
+        </div>
+        <div>
+          <label for="poste">Poste recherché</label>
+          <input id="poste" placeholder="Ex. : Alternance vendeur">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="type">Type de recherche</label>
+          <select id="type">
+            <option>Alternance</option>
+            <option>Stage</option>
+            <option>Job étudiant</option>
+            <option>Premier emploi</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div>
+          <label for="date">Date d'envoi</label>
+          <input id="date" type="date">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="contact">Contact (e-mail ou nom)</label>
+          <input id="contact" placeholder="Ex. : recrutement@entreprise.fr">
+        </div>
+        <div>
+          <label for="ville">Ville</label>
+          <input id="ville" placeholder="Ex. : Lyon">
+        </div>
+      </div>
+      <label for="notes">Notes</label>
+      <textarea id="notes" rows="2" placeholder="CV adapté envoyé, personne rencontrée, remarques…"></textarea>
+      <button class="btn" type="submit">Ajouter à mon suivi</button>
+      <p class="note">🔒 Ton suivi est enregistré uniquement dans ton navigateur, sur ton appareil. Rien n'est envoyé sur un serveur.</p>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>📋 Mes candidatures</h2>
+    <div id="list"></div>
+    <p class="empty" id="empty">Aucune candidature pour le moment. Ajoute la première ci-dessus : entreprise, poste, date d'envoi. Mon Suivi Pro te dira quand relancer, 10 jours après l'envoi.</p>
+    <button class="btn secondary" id="export-btn" type="button">Exporter mon suivi (CSV)</button>
+  </section>
+
+  <section class="card">
+    <h2>✉️ Modèle d'e-mail de relance</h2>
+    <p class="empty" style="color:#33456b">Bonjour,<br><br>Je me permets de revenir vers vous au sujet de ma candidature envoyée le [date] pour [poste]. Toujours très intéressé(e) par cette opportunité, je reste disponible pour un échange à votre convenance.<br><br>Je vous remercie pour votre attention et vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.<br>[Ton prénom et nom] — [ton téléphone]</p>
+    <button class="btn secondary" id="copy-btn" type="button">Copier le modèle</button>
+  </section>
+</main>
+<footer>
+  <a href="/">Mon Suivi Pro</a> — suivi de candidatures pour étudiants.<br>
+  Instagram et TikTok : @monsuivipro · <a href="/confidentialite.html">Politique de confidentialité</a> · <a href="/mentions-legales.html">Mentions légales</a>
+</footer>
+<script>
+  var KEY = 'monsuivipro-candidatures-v1';
+  var items = [];
+  try { items = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { items = []; }
+  var STATUTS = {
+    envoyee: ['Envoyée — en attente', 'b-envoyee'],
+    relance: ['À relancer', 'b-relance'],
+    entretien: ['Entretien', 'b-entretien'],
+    refus: ['Refus', 'b-refus'],
+    acceptee: ['Acceptée 🎉', 'b-acceptee']
+  };
+  function save() { localStorage.setItem(KEY, JSON.stringify(items)); }
+  function fmt(d) {
+    if (!d) return '';
+    var p = d.split('-');
+    return p[2] + '/' + p[1] + '/' + p[0];
+  }
+  function relanceDate(d) {
+    if (!d) return null;
+    var dt = new Date(d + 'T12:00:00');
+    dt.setDate(dt.getDate() + 10);
+    return dt;
+  }
+  function isRelanceDue(it) {
+    if (it.statut !== 'envoyee') return false;
+    var r = relanceDate(it.date);
+    return r && r <= new Date();
+  }
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function render() {
+    var list = document.getElementById('list');
+    document.getElementById('empty').style.display = items.length ? 'none' : 'block';
+    var sorted = items.slice().sort(function (a, b) {
+      return (isRelanceDue(b) ? 1 : 0) - (isRelanceDue(a) ? 1 : 0);
+    });
+    list.innerHTML = sorted.map(function (it) {
+      var st = isRelanceDue(it) ? STATUTS.relance : (STATUTS[it.statut] || STATUTS.envoyee);
+      var r = relanceDate(it.date);
+      var meta = [it.type, it.ville, it.date ? 'envoyée le ' + fmt(it.date) : '',
+        (it.statut === 'envoyee' && r) ? 'relance le ' + r.toLocaleDateString('fr-FR') : '',
+        it.contact, it.notes].filter(Boolean).map(esc).join(' · ');
+      return '<div class="item"><h3>' + esc(it.entreprise) + (it.poste ? ' — ' + esc(it.poste) : '') + '</h3>' +
+        '<div class="meta">' + meta + '</div>' +
+        '<span class="badge ' + st[1] + '">' + st[0] + '</span>' +
+        '<div class="actions">' +
+        '<button data-act="relancee" data-id="' + it.id + '">Relancée aujourd\'hui</button>' +
+        '<button data-act="entretien" data-id="' + it.id + '">Entretien</button>' +
+        '<button data-act="acceptee" data-id="' + it.id + '">Acceptée</button>' +
+        '<button data-act="refus" data-id="' + it.id + '">Refus</button>' +
+        '<button class="danger" data-act="delete" data-id="' + it.id + '">Supprimer</button>' +
+        '</div></div>';
+    }).join('');
+    document.getElementById('st-total').textContent = items.length;
+    document.getElementById('st-attente').textContent = items.filter(function (i) { return i.statut === 'envoyee'; }).length;
+    document.getElementById('st-relances').textContent = items.filter(isRelanceDue).length;
+    document.getElementById('st-entretiens').textContent = items.filter(function (i) { return i.statut === 'entretien'; }).length;
+  }
+  document.getElementById('add-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    items.push({
+      id: Date.now(),
+      entreprise: document.getElementById('entreprise').value.trim(),
+      poste: document.getElementById('poste').value.trim(),
+      type: document.getElementById('type').value,
+      date: document.getElementById('date').value,
+      contact: document.getElementById('contact').value.trim(),
+      ville: document.getElementById('ville').value.trim(),
+      notes: document.getElementById('notes').value.trim(),
+      statut: 'envoyee'
+    });
+    save(); render(); e.target.reset();
+  });
+  document.getElementById('list').addEventListener('click', function (e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    var id = Number(btn.dataset.id);
+    var it = items.find(function (i) { return i.id === id; });
+    if (!it) return;
+    if (btn.dataset.act === 'delete') {
+      if (!confirm('Supprimer cette candidature ?')) return;
+      items = items.filter(function (i) { return i.id !== id; });
+    } else if (btn.dataset.act === 'relancee') {
+      it.date = new Date().toISOString().slice(0, 10);
+      it.statut = 'envoyee';
+    } else {
+      it.statut = btn.dataset.act;
+    }
+    save(); render();
+  });
+  document.getElementById('export-btn').addEventListener('click', function () {
+    var rows = [['Entreprise', 'Poste', 'Type', 'Ville', 'Date envoi', 'Contact', 'Statut', 'Notes']];
+    items.forEach(function (it) {
+      rows.push([it.entreprise, it.poste, it.type, it.ville, it.date, it.contact, (STATUTS[it.statut] || [])[0] || it.statut, it.notes]);
+    });
+    var csv = rows.map(function (r) {
+      return r.map(function (c) { return '"' + String(c || '').replace(/"/g, '""') + '"'; }).join(';');
+    }).join('\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'mon-suivi-pro.csv';
+    a.click();
+  });
+  document.getElementById('copy-btn').addEventListener('click', function () {
+    var txt = "Bonjour,\n\nJe me permets de revenir vers vous au sujet de ma candidature envoyée le [date] pour [poste]. Toujours très intéressé(e) par cette opportunité, je reste disponible pour un échange à votre convenance.\n\nJe vous remercie pour votre attention et vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.\n[Ton prénom et nom] — [ton téléphone]";
+    if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    this.textContent = 'Modèle copié ✓';
+    var b = this;
+    setTimeout(function () { b.textContent = "Copier le modèle"; }, 2000);
+  });
+  document.getElementById('date').value = new Date().toISOString().slice(0, 10);
+  render();
+</script>
+</body>
+</html>
