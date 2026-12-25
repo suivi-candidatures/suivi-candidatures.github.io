@@ -5,13 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mon Suivi Pro — Suivi de candidatures pour étudiants</title>
 <meta name="description" content="Mon Suivi Pro : le suivi de candidatures pour tous les étudiants. Alternance, stage, job étudiant, premier emploi. Employeurs contactés, relances au bon moment, CV adaptés. Accès gratuit.">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#14213d">
-<link rel="icon" type="image/png" href="/icon-192.png">
-<link rel="apple-touch-icon" href="/icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Mon Suivi Pro">
+
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fb; color: #14213d; }
@@ -104,11 +98,6 @@
     </form>
   </section>
 
-  <section class="card" style="margin-top:22px">
-    <h2>📱 Installe Mon Suivi Pro sur ton téléphone</h2>
-    <p style="color:#33456b;line-height:1.6;margin-top:8px">Gratuit, sans passer par un store. Sur <strong>iPhone</strong> : ouvre cette page dans Safari, appuie sur le bouton Partager, puis « Sur l'écran d'accueil ». Sur <strong>Android</strong> : ouvre cette page dans Chrome, appuie sur le menu ⋮, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ». L'icône Mon Suivi Pro apparaîtra comme une vraie appli.</p>
-    <button id="install-btn" type="button" style="display:none;margin-top:16px;background:#a4133c;color:#fff;border:0;border-radius:999px;padding:13px 24px;font-size:16px;font-weight:700;cursor:pointer">Installer l'application</button>
-  </section>
 </main>
 <footer>
   Mon Suivi Pro — fait par un étudiant, pour tous les étudiants, toutes formations, toutes recherches.<br>
@@ -129,21 +118,6 @@
       'Ma recherche : ' + message + '\n'
     );
     window.location.href = 'mailto:suivi.candidatures.etudiants@gmail.com?subject=' + subject + '&body=' + body;
-  });
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js').catch(function () {});
-  }
-  var deferredPrompt = null;
-  window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault();
-    deferredPrompt = e;
-    document.getElementById('install-btn').style.display = 'inline-block';
-  });
-  document.getElementById('install-btn').addEventListener('click', function () {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    deferredPrompt = null;
-    this.style.display = 'none';
   });
 </script>
 </body>
