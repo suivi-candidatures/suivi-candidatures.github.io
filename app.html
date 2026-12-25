@@ -109,6 +109,12 @@
     <button class="btn secondary" id="export-btn" type="button">Exporter mon suivi (CSV)</button>
   </section>
 
+  <section class="card" style="background:#14264d;color:#fff">
+    <h2>⭐ Mon Suivi Pro — formule Pro bientôt</h2>
+    <p style="color:#d7e0f2;line-height:1.65">La version gratuite couvre jusqu'à 10 candidatures sur cet appareil. La formule Pro ajoutera : candidatures illimitées, suivi synchronisé entre téléphone et ordinateur, rappels automatiques de relance, modèles d'e-mails personnalisés, résumé pour ton école et statistiques complètes.</p>
+    <p style="margin-top:16px"><a href="/#acces" style="display:inline-block;background:#c21847;color:#fff;text-decoration:none;font-weight:700;padding:13px 26px;border-radius:999px">Je veux être prévenu du lancement Pro</a></p>
+  </section>
+
   <section class="card">
     <h2>✉️ Modèle d'e-mail de relance</h2>
     <p class="empty" style="color:#33456b">Bonjour,<br><br>Je me permets de revenir vers vous au sujet de ma candidature envoyée le [date] pour [poste]. Toujours très intéressé(e) par cette opportunité, je reste disponible pour un échange à votre convenance.<br><br>Je vous remercie pour votre attention et vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.<br>[Ton prénom et nom] — [ton téléphone]</p>
@@ -180,8 +186,13 @@
     document.getElementById('st-relances').textContent = items.filter(isRelanceDue).length;
     document.getElementById('st-entretiens').textContent = items.filter(function (i) { return i.statut === 'entretien'; }).length;
   }
+  var FREE_LIMIT = 10;
   document.getElementById('add-form').addEventListener('submit', function (e) {
     e.preventDefault();
+    if (items.length >= FREE_LIMIT) {
+      alert('Tu as atteint la limite gratuite de ' + FREE_LIMIT + ' candidatures. La formule Pro (bientôt) débloquera les candidatures illimitées, les rappels automatiques et la synchronisation entre appareils. Demande ton accès Pro depuis la page d\'accueil.');
+      return;
+    }
     items.push({
       id: Date.now(),
       entreprise: document.getElementById('entreprise').value.trim(),
