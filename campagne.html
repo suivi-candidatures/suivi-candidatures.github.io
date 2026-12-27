@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon Suivi Pro — Lancer mes candidatures</title>
+<meta name="description" content="Prépare tes candidatures étudiantes : profil, entreprises vérifiées, lettres personnalisées à valider, envoi depuis ta messagerie et suivi des relances.">
+<style>
+:root{--navy:#101f42;--navy2:#16295a;--ink:#14213d;--muted:#52648a;--soft:#eef2fb;--line:#dbe4f4;--wine:#a4133c;--wine2:#c21847;--green:#15965c;--amber:#b96a00;--bg:#f6f8fd;--shadow-sm:0 4px 18px rgba(16,31,66,.07)}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid #7fb0ff;outline-offset:3px;border-radius:8px}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(246,248,253,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:14px;padding:13px 0}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;margin-right:auto}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(140deg,var(--wine),#6d1230);display:grid;place-items:center;flex:none}
+.brand b{font-size:19px;display:block;line-height:1.1}.brand small{color:var(--muted);font-size:12.5px;font-weight:550}
+nav{display:flex;gap:20px;font-weight:700;font-size:15px}nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--ink)}
+main{padding:28px 0 44px}.hero{background:radial-gradient(800px 420px at 85% -10%,#2a4a94 0%,transparent 60%),linear-gradient(150deg,var(--navy2),var(--navy) 65%);color:#fff;border-radius:30px;padding:clamp(30px,6vw,54px);margin-bottom:20px}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:700}
+.hero h1{font-size:clamp(32px,5.4vw,52px);line-height:1.08;letter-spacing:-.8px;margin:18px 0 14px}.hero h1 em{font-style:normal;color:#ffb3c8}
+.hero p{color:#d7e0f2;line-height:1.65;font-size:17px;max-width:760px}.limit{margin-top:22px;background:#fff7ec;color:#7a4a00;border:1.5px solid #ffe2b8;border-radius:16px;padding:16px 18px;line-height:1.6;font-weight:650}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:20px 0}.step{background:#fff;border:1px solid #e8eef9;border-radius:20px;padding:22px;box-shadow:var(--shadow-sm)}
+.num{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:14px}.step:nth-child(2) .num{background:var(--wine2)}.step:nth-child(3) .num{background:var(--green)}.step:nth-child(4) .num{background:var(--amber)}
+.step h2{font-size:17px;margin-bottom:7px}.step p{color:var(--muted);line-height:1.55;font-size:14.5px}
+.card{background:#fff;border-radius:24px;padding:clamp(22px,4vw,32px);box-shadow:var(--shadow-sm);border:1px solid #e8eef9;margin-bottom:18px}
+.card h2{font-size:23px;letter-spacing:-.3px;margin-bottom:8px}.sub{color:var(--muted);line-height:1.6;margin-bottom:8px}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 7px}input,select,textarea{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:13px;font-size:16px;font-family:inherit;background:#fbfcff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#35507f;background:#fff}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--wine2);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-size:16px;font-weight:750;cursor:pointer;text-decoration:none;margin-top:20px}
+.btn:hover{background:var(--wine)}.btn.secondary{background:var(--soft);color:#35507f}.btn.green{background:var(--green)}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:10px}.actions .btn{margin-top:16px}
+.note{color:#7a89a8;font-size:13.5px;margin-top:13px;line-height:1.6}.ok{color:#0d6e3f;font-weight:700}.warn{color:#7a4a00;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:16px 0}.stat{background:var(--soft);border-radius:16px;padding:16px}.stat b{font-size:28px;display:block}.stat span{color:var(--muted);font-size:13.5px;font-weight:650}
+.letter{border:1.5px solid #e6edf9;border-radius:20px;padding:20px;margin-top:16px}.letter.due{border-color:#ffd9a3;background:#fffaf2}.letter.sent{border-color:#bfe8d2;background:#f4fbf7}.letter.skipped{opacity:.62}
+.letter-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}.letter h3{font-size:18px}.meta{color:var(--muted);font-size:14px;line-height:1.55;margin-top:5px;word-break:break-word}
+.badge{flex:none;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:800;background:#e8eefb;color:#35507f}.badge.valid{background:#e1f5e9;color:#0d6e3f}.badge.sent{background:#d9f2e2;color:#0d6e3f}.badge.skip{background:#fde7ec;color:var(--wine)}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-weight:650;line-height:1.45}.check input{width:auto;margin-top:3px}
+.empty{color:var(--muted);line-height:1.65;background:var(--bg);border:1.5px dashed var(--line);border-radius:16px;padding:20px;text-align:center;margin-top:16px}
+.beta{background:linear-gradient(150deg,var(--navy2),var(--navy));color:#fff;border:0}.beta p{color:#d7e0f2;line-height:1.65}.beta .btn{background:var(--wine2)}
+footer{text-align:center;color:#7a89a8;font-size:14px;line-height:1.8;padding:12px 20px 44px}footer a{color:#35507f;font-weight:600}
+@media(max-width:720px){nav a:not(:last-child){display:none}.brand small{display:none}.row,.row3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap topbar-in">
+<a class="brand" href="/"><span class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="7.5" width="18" height="12" rx="2.5" fill="#fff"/><path d="M9 7.5V6a3 3 0 0 1 3-3h0a3 3 0 0 1 3 3v1.5" stroke="#fff" stroke-width="2"/><path d="m8.6 13.4 2.3 2.3 4.5-4.7" stroke="#15965c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Mon Suivi Pro</b><small>Lancer et suivre tes candidatures</small></span></a>
+<nav aria-label="Navigation"><a href="/">Accueil</a><a href="/app.html">Mon suivi</a><a href="#beta">Bêta envoi auto</a></nav>
+</div></div>
+
+<main class="wrap">
+<section class="hero">
+<span class="eyebrow">Alternance · Stage · Job étudiant · Premier emploi</span>
+<h1>Tes candidatures préparées,<br><em>prêtes à lancer.</em></h1>
+<p>Renseigne ton profil, ajoute de vraies entreprises avec une adresse publiée sur leur site officiel, relis chaque lettre personnalisée, puis envoie-la en un clic depuis ta propre messagerie. Ton suivi et tes relances à 10 jours restent au même endroit.</p>
+<p class="limit">Limite dite franchement : l'envoi automatique depuis ce site n'est pas encore branché. Ici, rien ne part tout seul. Tu valides chaque lettre, tu joins ton CV dans ta messagerie, et les réponses arrivent directement chez toi. Aucune adresse n'est devinée, aucune garantie d'emploi n'est promise.</p>
+</section>
+
+<div class="steps">
+<div class="step"><div class="num">1</div><h2>Ton profil</h2><p>Poste visé, formation, zone, disponibilité et CV en texte ou fichier gardé dans ton navigateur.</p></div>
+<div class="step"><div class="num">2</div><h2>Tes entreprises</h2><p>Adresse e-mail publiée sur le site officiel uniquement, source notée, exclusions respectées.</p></div>
+<div class="step"><div class="num">3</div><h2>Tu valides</h2><p>Une lettre différente par entreprise, modifiable, jamais envoyée sans ton accord.</p></div>
+<div class="step"><div class="num">4</div><h2>Tu envoies et suis</h2><p>Un clic ouvre ta messagerie. Ensuite, statut et relance à 10 jours dans ton suivi.</p></div>
+</div>
+
+<section class="card" id="profil">
+<h2>1. Ton profil candidat</h2>
+<p class="sub">Ces informations servent à préparer tes lettres. Elles restent dans ton navigateur, sur ton appareil.</p>
+<form id="profile-form">
+<div class="row">
+<div><label for="prenom">Prénom *</label><input id="prenom" autocomplete="given-name" required></div>
+<div><label for="nom">Nom *</label><input id="nom" autocomplete="family-name" required></div>
+</div>
+<div class="row">
+<div><label for="email">Ton e-mail *</label><input id="email" type="email" autocomplete="email" required placeholder="prenom.nom@exemple.fr"></div>
+<div><label for="telephone">Téléphone</label><input id="telephone" type="tel" autocomplete="tel" placeholder="06 00 00 00 00"></div>
+</div>
+<div class="row">
+<div><label for="poste">Poste visé *</label><input id="poste" required placeholder="Ex. : alternance technicien support"></div>
+<div><label for="formation">Formation / école *</label><input id="formation" required placeholder="Ex. : BTS, licence, école de commerce…"></div>
+</div>
+<div class="row3">
+<div><label for="zone">Zone recherchée *</label><input id="zone" required placeholder="Ex. : Paris et Île-de-France"></div>
+<div><label for="disponibilite">Disponibilité</label><input id="disponibilite" placeholder="Ex. : immédiate, rentrée de septembre…"></div>
+<div><label for="type">Type de recherche</label><select id="type"><option>Alternance</option><option>Stage</option><option>Job étudiant</option><option>Premier emploi</option><option>Autre</option></select></div>
+</div>
+<label for="atouts">Tes atouts réels, en quelques lignes</label>
+<textarea id="atouts" rows="4" placeholder="Expériences, stages, projets, qualités prouvées. N'écris que ce qui est vrai : la lettre ne doit rien inventer."></textarea>
+<label for="cv-texte">Ton CV en texte</label>
+<textarea id="cv-texte" rows="7" placeholder="Colle ici le texte de ton CV. Il reste dans ton navigateur et aide à garder tes informations sous la main."></textarea>
+<label for="cv-fichier">Ou choisis ton fichier CV sur cet appareil</label>
+<input id="cv-fichier" type="file" accept=".pdf,.doc,.docx,.txt">
+<p class="note" id="cv-note">Le fichier n'est pas envoyé sur un serveur. Au moment d'envoyer, tu le joindras toi-même dans ta messagerie : un lien e-mail ne peut pas joindre un fichier automatiquement.</p>
+<label for="exclusions">Entreprises à exclure, une par ligne</label>
+<textarea id="exclusions" rows="3" placeholder="Entreprises déjà contactées, employeur actuel, entreprises que tu ne veux pas contacter…"></textarea>
+<div class="row">
+<div><label for="nombre">Nombre de candidatures à préparer</label><select id="nombre"><option>3</option><option selected>5</option><option>10</option></select></div>
+<div><label for="rythme">Rythme conseillé</label><select id="rythme"><option>Quelques-unes par jour ouvré</option><option>Toutes aujourd'hui, après relecture</option><option>Une par jour</option></select></div>
+</div>
+<button class="btn" type="submit">Enregistrer mon profil</button>
+<p class="note" id="profile-note">Gratuit jusqu'à 10 candidatures suivies. Aucun compte, aucune carte bancaire.</p>
+</form>
+</section>
+
+<section class="card" id="entreprises">
+<h2>2. Tes entreprises vérifiées</h2>
+<p class="sub">Ajoute uniquement des entreprises dont l'adresse e-mail est publiée sur leur site officiel, leur page contact ou leur page recrutement. Note la source. Si tu ne trouves pas d'adresse publique, n'invente pas d'adresse : passe à une autre entreprise ou utilise son formulaire officiel.</p>
+<form id="company-form">
+<div class="row">
+<div><label for="entreprise">Entreprise *</label><input id="entreprise" required placeholder="Nom de l'entreprise"></div>
+<div><label for="ville">Ville</label><input id="ville" placeholder="Ex. : Lyon"></div>
+</div>
+<div class="row">
+<div><label for="contact">E-mail publié par l'entreprise *</label><input id="contact" type="email" required placeholder="recrutement@entreprise.fr"></div>
+<div><label for="source">Source de l'adresse *</label><input id="source" required placeholder="Lien de la page officielle où l'adresse est publiée"></div>
+</div>
+<label for="detail">Détail réel sur l'entreprise, pour personnaliser la lettre</label>
+<textarea id="detail" rows="3" placeholder="Ex. : son activité, un service, un projet, une valeur affichée sur son site. Un fait réel, pas une phrase copiée partout."></textarea>
+<button class="btn" type="submit">Ajouter et préparer la lettre</button>
+<p class="note" id="company-note">Les entreprises de ta liste d'exclusion sont bloquées automatiquement.</p>
+</form>
+
+<label for="import">Importer plusieurs entreprises d'un coup</label>
+<textarea id="import" rows="5" placeholder="Une entreprise par ligne, dans cet ordre : Entreprise ; Ville ; e-mail publié ; source ; détail réel"></textarea>
+<button class="btn secondary" id="import-btn" type="button">Importer la liste</button>
+<p class="note">Vérifie chaque adresse sur la page officielle avant l'import. Mon Suivi Pro ne devine aucune adresse.</p>
+</section>
+
+<section class="card" id="campagne">
+<h2>3. Ta campagne, lettre par lettre</h2>
+<p class="sub">Relis, modifie, valide. Le bouton d'envoi ouvre ta propre messagerie avec l'adresse, l'objet et la lettre déjà remplis. Joins ton CV, puis envoie. Reviens ensuite marquer la candidature comme envoyée pour l'ajouter au suivi.</p>
+<div class="stats">
+<div class="stat"><b id="st-preparees">0</b><span>préparées</span></div>
+<div class="stat"><b id="st-validees">0</b><span>validées</span></div>
+<div class="stat"><b id="st-envoyees">0</b><span>envoyées par toi</span></div>
+<div class="stat"><b id="st-restantes">0</b><span>restantes</span></div>
+</div>
+<div class="actions">
+<button class="btn secondary" id="pause-btn" type="button">Mettre la campagne en pause</button>
+<button class="btn secondary" id="recap-btn" type="button">Copier le récap</button>
+<button class="btn secondary" id="export-btn" type="button">Exporter la campagne (CSV)</button>
+<a class="btn secondary" href="/app.html">Ouvrir mon suivi</a>
+</div>
+<p class="note" id="pause-note">Campagne active. En pause, les boutons d'envoi sont bloqués, mais tu peux continuer à relire et modifier.</p>
+<div id="letters"></div>
+<p class="empty" id="empty">Aucune candidature préparée pour le moment. Enregistre ton profil, puis ajoute une première entreprise vérifiée.</p>
+</section>
+
+<section class="card beta" id="beta">
+<h2>Tu veux l'envoi automatique plus tard ?</h2>
+<p>La bêta envoi automatique n'est pas encore branchée. Demande ton accès par e-mail : tu seras prévenu quand elle ouvrira, avec validation de chaque lettre avant départ, exclusions, pause et récap. Aucun paiement n'est demandé aujourd'hui, et aucune candidature ne partira sans ton accord.</p>
+<div class="actions"><button class="btn" id="beta-btn" type="button">Demander l'accès à la bêta envoi automatique</button></div>
+<p class="note" style="color:#c4d2ee">Ta demande s'ouvre dans ta messagerie, déjà remplie, vers suivi.candidatures.etudiants@gmail.com.</p>
+</section>
+</main>
+
+<footer>
+<a href="/">Mon Suivi Pro</a> — lancer et suivre tes candidatures, gratuitement jusqu'à 10 suivies.<br>
+Instagram et TikTok : @monsuivipro · <a href="/confidentialite.html">Politique de confidentialité</a> · <a href="/mentions-legales.html">Mentions légales</a>
+</footer>
+
+<script>
+var PROFILE_KEY='monsuivipro-profil-v1';
+var CAMPAIGN_KEY='monsuivipro-campagne-v1';
+var TRACK_KEY='monsuivipro-candidatures-v1';
+var FREE_LIMIT=10;
+var profile={}; var campaign={paused:false,items:[]};
+try{profile=JSON.parse(localStorage.getItem(PROFILE_KEY)||'{}')}catch(e){profile={}}
+try{campaign=JSON.parse(localStorage.getItem(CAMPAIGN_KEY)||'{"paused":false,"items":[]}')}catch(e){campaign={paused:false,items:[]}}
+if(!campaign.items)campaign.items=[];
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function saveProfile(){localStorage.setItem(PROFILE_KEY,JSON.stringify(profile))}
+function saveCampaign(){localStorage.setItem(CAMPAIGN_KEY,JSON.stringify(campaign))}
+function exclusions(){return String(profile.exclusions||'').split('\n').map(function(x){return x.trim().toLowerCase()}).filter(Boolean)}
+function isExcluded(name){var n=String(name||'').trim().toLowerCase();return exclusions().some(function(x){return x&&n.indexOf(x)!==-1})}
+function fillProfile(){['prenom','nom','email','telephone','poste','formation','zone','disponibilite','type','atouts','cv-texte','exclusions','nombre','rythme'].forEach(function(id){if(profile[id])$(id).value=profile[id]});if(profile.cvFileName)$('cv-note').textContent='Fichier CV choisi sur cet appareil : '+profile.cvFileName+'. Il n\'est pas envoyé sur un serveur. Joins-le toi-même dans ta messagerie au moment de l\'envoi.'}
+function readProfile(){['prenom','nom','email','telephone','poste','formation','zone','disponibilite','type','atouts','cv-texte','exclusions','nombre','rythme'].forEach(function(id){profile[id]=$(id).value.trim()});saveProfile();return profile}
+function subjectFor(it){return 'Candidature '+(profile.type||'').toLowerCase()+' — '+(profile.poste||'poste recherché')+' — '+((profile.prenom||'')+' '+(profile.nom||'')).trim()}
+function letterFor(it){
+ var name=((profile.prenom||'')+' '+(profile.nom||'')).trim();
+ var lines=['Bonjour,',''];
+ lines.push('Je vous écris pour une candidature en '+(profile.type||'alternance').toLowerCase()+' pour le poste de '+(profile.poste||'[poste visé]')+', dans le cadre de ma formation '+(profile.formation||'[formation]')+'. Je recherche sur '+(profile.zone||'[zone]')+(profile.disponibilite?', avec une disponibilité '+profile.disponibilite:'')+'.');
+ if(it.detail)lines.push('Votre entreprise a retenu mon attention car '+it.detail.replace(/\.*$/,'')+'.');
+ if(profile.atouts)lines.push(profile.atouts);
+ lines.push('Je serais heureux(se) de vous présenter mon parcours lors d\'un échange, à votre convenance. Vous trouverez mon CV en pièce jointe.');
+ lines.push('Je vous remercie pour votre attention et vous prie d\'agréer, Madame, Monsieur, mes salutations distinguées.');
+ lines.push(name+(profile.telephone?' — '+profile.telephone:'')+(profile.email?' — '+profile.email:''));
+ return lines.join('\n\n');
+}
+function addCompany(data){
+ readProfile();
+ if(!profile.prenom||!profile.poste||!profile.formation){alert('Enregistre d\'abord ton profil : prénom, nom, e-mail, poste visé, formation et zone.');return false}
+ if(isExcluded(data.entreprise)){alert(data.entreprise+' est dans tes entreprises à exclure. Elle n\'a pas été ajoutée.');return false}
+ var wanted=Number(profile.nombre||5);
+ if(campaign.items.filter(function(i){return i.statut!=='ignoree'}).length>=wanted){alert('Tu as atteint le nombre de candidatures à préparer choisi dans ton profil ('+wanted+'). Augmente ce nombre ou ignore une candidature.');return false}
+ if(campaign.items.some(function(i){return i.contact.toLowerCase()===data.contact.toLowerCase()})){alert('Cette adresse est déjà dans ta campagne.');return false}
+ var it={id:Date.now()+Math.random(),entreprise:data.entreprise,ville:data.ville,contact:data.contact,source:data.source,detail:data.detail,statut:'preparee',validee:false,objet:'',lettre:'',dateEnvoi:''};
+ it.objet=subjectFor(it);it.lettre=letterFor(it);campaign.items.push(it);saveCampaign();render();return true;
+}
+function badge(it){
+ if(it.statut==='envoyee')return '<span class="badge sent">Envoyée par toi</span>';
+ if(it.statut==='ignoree')return '<span class="badge skip">Ne pas envoyer</span>';
+ if(it.validee)return '<span class="badge valid">Validée, prête</span>';
+ return '<span class="badge">À relire</span>';
+}
+function render(){
+ var active=campaign.items.filter(function(i){return i.statut!=='ignoree'});
+ $('st-preparees').textContent=active.length;
+ $('st-validees').textContent=active.filter(function(i){return i.validee&&i.statut!=='envoyee'}).length;
+ $('st-envoyees').textContent=active.filter(function(i){return i.statut==='envoyee'}).length;
+ $('st-restantes').textContent=active.filter(function(i){return i.statut!=='envoyee'}).length;
+ $('empty').style.display=campaign.items.length?'none':'block';
+ $('pause-btn').textContent=campaign.paused?'Reprendre la campagne':'Mettre la campagne en pause';
+ $('pause-note').textContent=campaign.paused?'Campagne en pause : les boutons d\'envoi sont bloqués. Tu peux relire, modifier et valider.':'Campagne active. En pause, les boutons d\'envoi sont bloqués, mais tu peux continuer à relire et modifier.';
+ $('letters').innerHTML=campaign.items.map(function(it){
+  var cls=it.statut==='envoyee'?' sent':it.statut==='ignoree'?' skipped':it.validee?' due':'';
+  var mail='mailto:'+encodeURIComponent(it.contact)+'?subject='+encodeURIComponent(it.objet)+'&body='+encodeURIComponent(it.lettre);
+  var canSend=!campaign.paused&&it.validee&&it.statut==='preparee';
+  return '<article class="letter'+cls+'"><div class="letter-head"><div><h3>'+esc(it.entreprise)+(it.ville?' — '+esc(it.ville):'')+'</h3><p class="meta">'+esc(it.contact)+' · Source : '+esc(it.source)+(it.dateEnvoi?' · envoyée le '+esc(it.dateEnvoi):'')+'</p></div>'+badge(it)+'</div>'
+  +'<label>Objet</label><input data-field="objet" data-id="'+it.id+'" value="'+esc(it.objet)+'">'
+  +'<label>Lettre personnalisée, modifiable</label><textarea rows="11" data-field="lettre" data-id="'+it.id+'">'+esc(it.lettre)+'</textarea>'
+  +'<label class="check"><input type="checkbox" data-act="validate" data-id="'+it.id+'" '+(it.validee?'checked':'')+(it.statut!=='preparee'?' disabled':'')+'><span>J\'ai relu cette lettre, l\'adresse vient bien du site officiel de l\'entreprise, et je valide l\'envoi depuis ma messagerie avec mon CV en pièce jointe.</span></label>'
+  +'<div class="actions">'
+  +(canSend?'<a class="btn green" href="'+mail+'">Envoyer depuis ma messagerie</a>':'<button class="btn green" type="button" disabled>Envoyer depuis ma messagerie</button>')
+  +'<button class="btn secondary" type="button" data-act="copy" data-id="'+it.id+'">Copier la lettre</button>'
+  +(it.statut==='preparee'?'<button class="btn secondary" type="button" data-act="sent" data-id="'+it.id+'" '+(it.validee?'':'disabled')+'>Je l\'ai envoyée, ajouter au suivi</button>':'')
+  +(it.statut==='preparee'?'<button class="btn secondary" type="button" data-act="skip" data-id="'+it.id+'">Ne pas envoyer</button>':'')
+  +'<button class="btn secondary" type="button" data-act="delete" data-id="'+it.id+'">Supprimer</button>'
+  +'</div><p class="note">Avant d\'envoyer : joins ton fichier CV dans ta messagerie. Les réponses arriveront directement sur ton adresse.</p></article>';
+ }).join('');
+}
+$('profile-form').addEventListener('submit',function(e){e.preventDefault();readProfile();$('profile-note').innerHTML='<span class="ok">Profil enregistré dans ton navigateur.</span> Ajoute maintenant tes entreprises vérifiées.';campaign.items.forEach(function(it){if(it.statut==='preparee'&&!it.validee){it.objet=subjectFor(it);it.lettre=letterFor(it)}});saveCampaign();render()});
+$('cv-fichier').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;profile.cvFileName=f.name;saveProfile();$('cv-note').textContent='Fichier CV choisi sur cet appareil : '+f.name+'. Il n\'est pas envoyé sur un serveur. Joins-le toi-même dans ta messagerie au moment de l\'envoi.';if(/\.txt$/i.test(f.name)){var r=new FileReader();r.onload=function(){$('cv-texte').value=String(r.result||'');readProfile()};r.readAsText(f)}});
+$('company-form').addEventListener('submit',function(e){e.preventDefault();var ok=addCompany({entreprise:$('entreprise').value.trim(),ville:$('ville').value.trim(),contact:$('contact').value.trim(),source:$('source').value.trim(),detail:$('detail').value.trim()});if(ok){e.target.reset();$('company-note').innerHTML='<span class="ok">Entreprise ajoutée, lettre préparée ci-dessous.</span> Relis-la avant de valider.';document.getElementById('campagne').scrollIntoView({behavior:'smooth'})}});
+$('import-btn').addEventListener('click',function(){var lines=$('import').value.split('\n').map(function(x){return x.trim()}).filter(Boolean);var added=0;lines.forEach(function(line){var p=line.split(';').map(function(x){return x.trim()});if(p.length>=4&&addCompany({entreprise:p[0],ville:p[1],contact:p[2],source:p[3],detail:p[4]||''}))added++});alert(added+' entreprise(s) ajoutée(s). Vérifie chaque lettre avant validation.');if(added)$('import').value=''});
+$('letters').addEventListener('input',function(e){var id=Number(e.target.dataset.id);var it=campaign.items.find(function(i){return i.id===id});if(!it||!e.target.dataset.field)return;it[e.target.dataset.field]=e.target.value;if(it.validee){it.validee=false}saveCampaign();});
+$('letters').addEventListener('change',function(e){if(e.target.dataset.act!=='validate')return;var id=Number(e.target.dataset.id);var it=campaign.items.find(function(i){return i.id===id});if(!it)return;it.validee=e.target.checked;saveCampaign();render()});
+$('letters').addEventListener('click',function(e){var btn=e.target.closest('button');if(!btn)return;var id=Number(btn.dataset.id);var it=campaign.items.find(function(i){return i.id===id});if(!it)return;
+ if(btn.dataset.act==='copy'){if(navigator.clipboard)navigator.clipboard.writeText(it.objet+'\n\n'+it.lettre);btn.textContent='Lettre copiée ✓';setTimeout(render,1600)}
+ if(btn.dataset.act==='skip'){it.statut='ignoree';it.validee=false;saveCampaign();render()}
+ if(btn.dataset.act==='delete'){if(!confirm('Supprimer cette candidature préparée ?'))return;campaign.items=campaign.items.filter(function(i){return i.id!==id});saveCampaign();render()}
+ if(btn.dataset.act==='sent'){
+  var tracked=[];try{tracked=JSON.parse(localStorage.getItem(TRACK_KEY)||'[]')}catch(err){tracked=[]}
+  if(tracked.length>=FREE_LIMIT){alert('Ton suivi gratuit contient déjà 10 candidatures. La formule Pro, bientôt, débloquera les candidatures illimitées. Cette candidature n\'a pas été ajoutée au suivi.');return}
+  var today=new Date().toISOString().slice(0,10);
+  tracked.push({id:Date.now(),entreprise:it.entreprise,poste:profile.poste||'',type:profile.type||'Alternance',date:today,contact:it.contact,ville:it.ville,notes:'Campagne Mon Suivi Pro, lettre validée et envoyée depuis ma messagerie. Source : '+it.source,statut:'envoyee'});
+  localStorage.setItem(TRACK_KEY,JSON.stringify(tracked));it.statut='envoyee';it.dateEnvoi=new Date().toLocaleDateString('fr-FR');saveCampaign();render();alert('Ajoutée à ton suivi. Relance à faire dans 10 jours si tu n\'as pas de réponse.');
+ }});
+$('pause-btn').addEventListener('click',function(){campaign.paused=!campaign.paused;saveCampaign();render()});
+function recapText(){var lines=['Récap de ma campagne Mon Suivi Pro','Profil : '+((profile.prenom||'')+' '+(profile.nom||'')).trim()+' — '+(profile.poste||'')+' — '+(profile.zone||''),'Préparées : '+campaign.items.filter(function(i){return i.statut!=='ignoree'}).length,'Envoyées par moi : '+campaign.items.filter(function(i){return i.statut==='envoyee'}).length,''];campaign.items.forEach(function(it){lines.push('- '+it.entreprise+' ('+(it.ville||'ville non précisée')+') : '+(it.statut==='envoyee'?'envoyée le '+it.dateEnvoi:it.statut==='ignoree'?'ne pas envoyer':it.validee?'validée, prête à envoyer':'à relire')+' · '+it.contact)});lines.push('','Relances : 10 jours après chaque envoi, dans mon suivi.');return lines.join('\n')}
+$('recap-btn').addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(recapText());this.textContent='Récap copié ✓';var b=this;setTimeout(function(){b.textContent='Copier le récap'},2000)});
+$('export-btn').addEventListener('click',function(){var rows=[['Entreprise','Ville','E-mail','Source','Statut','Date envoi','Objet']];campaign.items.forEach(function(it){rows.push([it.entreprise,it.ville,it.contact,it.source,it.statut,it.dateEnvoi,it.objet])});var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c||'').replace(/"/g,'""')+'"'}).join(';')}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='mon-suivi-pro-campagne.csv';a.click()});
+$('beta-btn').addEventListener('click',function(){readProfile();var subject=encodeURIComponent('Accès bêta envoi automatique Mon Suivi Pro — '+((profile.prenom||'')+' '+(profile.nom||'')).trim());var body=encodeURIComponent('Prénom et nom : '+((profile.prenom||'')+' '+(profile.nom||'')).trim()+'\nE-mail : '+(profile.email||'')+'\nFormation : '+(profile.formation||'')+'\nPoste visé : '+(profile.poste||'')+'\nZone : '+(profile.zone||'')+'\nType de recherche : '+(profile.type||'')+'\n\nJe demande l\'accès à la bêta envoi automatique quand elle ouvrira. Je comprends qu\'aucun envoi automatique n\'est encore branché et que chaque lettre devra être validée avant départ.\n');window.location.href='mailto:suivi.candidatures.etudiants@gmail.com?subject='+subject+'&body='+body});
+fillProfile();render();
+</script>
+<script data-goatcounter="https://monsuivipro.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
