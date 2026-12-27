@@ -6,64 +6,80 @@
 <title>Mon Suivi Pro — Mon suivi de candidatures</title>
 <meta name="description" content="Ton suivi de candidatures étudiantes : employeurs contactés, statuts, relances au bon moment.">
 <style>
-  :root{--navy:#101f42;--navy2:#16295a;--ink:#14213d;--muted:#52648a;--soft:#eef2fb;--line:#dbe4f4;--wine:#a4133c;--wine2:#c21847;--green:#15965c;--bg:#f6f8fd;--shadow-sm:0 4px 18px rgba(16,31,66,.07)}
+  :root{--navy:#0d1b3e;--navy2:#182f66;--ink:#131f3d;--muted:#50628c;--soft:#eef2fb;--line:#dbe4f4;--wine:#9d1239;--wine2:#c21847;--rose:#ff5c8a;--green:#12955b;--amber:#b96a00;--bg:#f4f7fe;--shadow:0 24px 55px rgba(13,27,62,.16);--shadow-sm:0 6px 22px rgba(13,27,62,.08);--grad:linear-gradient(120deg,var(--wine2),#e0346b 55%,var(--rose))}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-  :focus-visible{outline:3px solid #7fb0ff;outline-offset:3px;border-radius:8px}
-  .topbar{position:sticky;top:0;z-index:20;background:rgba(246,248,253,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-  .topbar-in{max-width:960px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;gap:14px}
-  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;margin-right:auto}
-  .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(140deg,var(--wine),#6d1230);display:grid;place-items:center;flex:none}
-  .brand b{font-size:19px;display:block;line-height:1.1}
-  .brand small{color:var(--muted);font-size:12.5px;font-weight:550}
-  .home-link{font-weight:700;color:var(--muted);text-decoration:none;font-size:15px}
-  .home-link:hover{color:var(--ink)}
-  main{max-width:960px;margin:0 auto;padding:24px 20px 40px}
-  .page-head{margin-bottom:20px}
-  .page-head h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.6px}
-  .page-head p{color:var(--muted);margin-top:8px;line-height:1.6;font-size:16px}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:16px}
-  .stat{background:#fff;border-radius:18px;padding:18px;box-shadow:var(--shadow-sm);border:1px solid #e8eef9}
-  .stat b{font-size:30px;display:block;letter-spacing:-.5px}
-  .stat span{color:var(--muted);font-size:14px;font-weight:600}
-  .stat.alert b{color:#b96a00}
-  .limit{background:#fff;border:1px solid #e8eef9;border-radius:18px;padding:16px 18px;box-shadow:var(--shadow-sm);margin-bottom:18px}
-  .limit-top{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;font-weight:700;margin-bottom:10px}
-  .limit-top span{color:var(--muted);font-weight:600}
-  .bar{height:10px;background:var(--soft);border-radius:999px;overflow:hidden}
-  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#3ddc84);border-radius:999px;transition:width .3s}
-  .card{background:#fff;border-radius:24px;padding:26px;box-shadow:var(--shadow-sm);border:1px solid #e8eef9;margin-bottom:18px}
-  h2{font-size:20px;margin-bottom:6px;letter-spacing:-.3px}
-  .card .sub{color:var(--muted);font-size:14.5px;line-height:1.55;margin-bottom:8px}
-  label{display:block;font-weight:700;font-size:14px;margin:16px 0 7px}
-  input,select,textarea{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:13px;font-size:16px;font-family:inherit;background:#fbfcff}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:#35507f;background:#fff}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;background:radial-gradient(720px 400px at 94% -60px,rgba(255,92,138,.15),transparent 62%),radial-gradient(780px 440px at -120px 360px,rgba(64,110,220,.13),transparent 62%),linear-gradient(180deg,#f8faff,var(--bg) 420px);min-height:100vh}
+  ::selection{background:#ffd3df}
+  :focus-visible{outline:3px solid #7fb0ff;outline-offset:3px;border-radius:10px}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(248,250,255,.87);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(219,228,244,.85)}
+  .topbar-in{max-width:980px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;gap:14px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;margin-right:auto}
+  .logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,var(--wine2),#6d1230);display:grid;place-items:center;flex:none;box-shadow:0 10px 22px rgba(164,19,60,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+  .brand b{font-size:19.5px;letter-spacing:-.3px;display:block;line-height:1.1}
+  .brand small{color:var(--muted);font-size:12.5px;font-weight:600}
+  .home-link{font-weight:720;color:var(--muted);text-decoration:none;font-size:15px;padding:9px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;transition:color .15s,border-color .15s,transform .15s}
+  .home-link:hover{color:var(--ink);border-color:#b3c4e8;transform:translateY(-1px)}
+  main{max-width:980px;margin:0 auto;padding:26px 20px 44px}
+  main>*{animation:rise .55s ease both}
+  main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s}main>*:nth-child(4){animation-delay:.15s}
+  .page-head{position:relative;overflow:hidden;color:#fff;border-radius:30px;padding:clamp(28px,5vw,42px);margin-bottom:20px;box-shadow:var(--shadow);background:radial-gradient(480px 280px at 94% -20%,rgba(255,92,138,.5),transparent 62%),radial-gradient(420px 300px at -6% 116%,rgba(64,140,255,.42),transparent 62%),linear-gradient(148deg,var(--navy2),var(--navy) 68%)}
+  .page-head::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.4px);background-size:26px 26px;mask-image:linear-gradient(115deg,transparent 35%,#000 88%);-webkit-mask-image:linear-gradient(115deg,transparent 35%,#000 88%)}
+  .page-head>*{position:relative}
+  .page-head h1{font-size:clamp(28px,5vw,40px);letter-spacing:-.8px;font-weight:840}
+  .page-head p{color:#d9e3f5;margin-top:10px;line-height:1.65;font-size:16.5px;max-width:640px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin-bottom:16px}
+  .stat{position:relative;overflow:hidden;background:#fff;border-radius:20px;padding:19px 19px 17px;box-shadow:var(--shadow-sm);border:1px solid #e6edf9;transition:transform .16s,box-shadow .16s}
+  .stat:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#2a4a94,#6f9bf0)}
+  .stat:nth-child(2)::before{background:linear-gradient(90deg,#35507f,#9db8e8)}
+  .stat.alert::before{background:linear-gradient(90deg,#e08a00,#ffc25e)}
+  .stat:nth-child(4)::before{background:linear-gradient(90deg,#1db877,#5fe3a1)}
+  .stat b{font-size:32px;display:block;letter-spacing:-.6px}
+  .stat span{color:var(--muted);font-size:14px;font-weight:640}
+  .stat.alert b{color:var(--amber)}
+  .limit{background:#fff;border:1px solid #e6edf9;border-radius:20px;padding:17px 19px;box-shadow:var(--shadow-sm);margin-bottom:18px}
+  .limit-top{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;font-weight:760;margin-bottom:11px}
+  .limit-top span{color:var(--muted);font-weight:640}
+  .bar{height:11px;background:var(--soft);border-radius:999px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(13,27,62,.08)}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#3ddc84);border-radius:999px;transition:width .45s ease}
+  .card{background:#fff;border-radius:26px;padding:clamp(22px,4vw,30px);box-shadow:var(--shadow-sm);border:1px solid #e6edf9;margin-bottom:18px}
+  h2{font-size:20.5px;margin-bottom:7px;letter-spacing:-.3px}
+  .card .sub{color:var(--muted);font-size:14.5px;line-height:1.6;margin-bottom:8px}
+  label{display:block;font-weight:720;font-size:14px;margin:17px 0 7px}
+  input,select,textarea{width:100%;padding:13.5px 15px;border:1.5px solid var(--line);border-radius:14px;font-size:16px;font-family:inherit;background:#fbfcff;transition:border-color .15s,box-shadow .15s,background .15s}
+  input:hover,select:hover,textarea:hover{border-color:#b3c4e8}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:#35507f;background:#fff;box-shadow:0 0 0 4px rgba(127,176,255,.25)}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   @media(max-width:640px){.row{grid-template-columns:1fr}.brand small{display:none}}
-  .btn{background:var(--wine2);color:#fff;border:0;border-radius:999px;padding:14px 28px;font-size:16px;font-weight:750;cursor:pointer;margin-top:20px}
-  .btn:hover{background:var(--wine)}
-  .btn.secondary{background:var(--soft);color:#35507f}
-  .item{border:1.5px solid #e6edf9;border-radius:18px;padding:18px;margin-bottom:12px;background:#fff}
-  .item.due{border-color:#ffd9a3;background:#fffaf2}
-  .item h3{font-size:17px}
-  .item .meta{color:var(--muted);font-size:14px;margin-top:5px;line-height:1.55}
-  .badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:800;margin-top:10px}
-  .b-envoyee{background:#e8eefb;color:#35507f}.b-relance{background:#fff1de;color:#b96a00}
-  .b-entretien{background:#e1f5e9;color:#177245}.b-refus{background:#fde7ec;color:var(--wine)}
+  .btn{background:var(--grad);color:#fff;border:0;border-radius:999px;padding:14.5px 29px;font-size:16px;font-weight:760;cursor:pointer;margin-top:21px;box-shadow:0 14px 30px rgba(194,24,71,.3),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .16s,box-shadow .16s,filter .16s}
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 18px 36px rgba(194,24,71,.36)}
+  .btn:active{transform:translateY(0)}
+  .btn.secondary{background:var(--soft);color:#35507f;box-shadow:none}
+  .btn.secondary:hover{background:#e0e9fa;filter:none}
+  .item{border:1.5px solid #e6edf9;border-left:5px solid #c9d8f2;border-radius:19px;padding:18px 19px;margin-bottom:12px;background:linear-gradient(180deg,#fff,#fbfcff);transition:transform .16s,border-color .16s,box-shadow .16s}
+  .item:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+  .item.due{border-color:#ffd9a3;border-left-color:#e08a00;background:linear-gradient(180deg,#fffaf2,#fff6e8)}
+  .item h3{font-size:17px;letter-spacing:-.2px}
+  .item .meta{color:var(--muted);font-size:14px;margin-top:6px;line-height:1.6}
+  .badge{display:inline-block;padding:5px 13px;border-radius:999px;font-size:13px;font-weight:820;margin-top:11px}
+  .b-envoyee{background:#e8eefb;color:#35507f}.b-relance{background:#fff1de;color:var(--amber)}
+  .b-entretien{background:#e0f5e8;color:#177245}.b-refus{background:#fde7ec;color:var(--wine)}
   .b-acceptee{background:#d9f2e2;color:#0d6e3f}
-  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .actions button{border:0;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer;background:var(--soft);color:#35507f}
-  .actions button:hover{background:#e0e9fa}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+  .actions button{border:0;border-radius:999px;padding:9.5px 17px;font-size:14px;font-weight:720;cursor:pointer;background:var(--soft);color:#35507f;transition:background .14s,transform .14s}
+  .actions button:hover{background:#dbe7fb;transform:translateY(-1px)}
   .actions button.danger{background:#fde7ec;color:var(--wine)}
-  .empty{color:var(--muted);line-height:1.65;background:var(--bg);border:1.5px dashed var(--line);border-radius:16px;padding:20px;text-align:center}
-  .note{color:#7a89a8;font-size:13.5px;margin-top:14px;line-height:1.55}
-  .pro{background:linear-gradient(150deg,var(--navy2),var(--navy));color:#fff;border:0}
-  .pro p{color:#d7e0f2;line-height:1.65}
-  .pro .btn{background:var(--wine2)}
-  .model{color:#33456b;line-height:1.7;background:var(--bg);border:1px solid #e8eef9;border-radius:16px;padding:20px;font-size:15px}
-  footer{text-align:center;color:#7a89a8;font-size:14px;line-height:1.8;padding:10px 20px 44px}
-  footer a{color:#35507f;font-weight:600}
-  @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+  .actions button.danger:hover{background:#fad3de}
+  .empty{color:var(--muted);line-height:1.68;background:linear-gradient(160deg,#fbfcff,#f2f6ff);border:1.5px dashed #c9d8f2;border-radius:18px;padding:24px;text-align:center}
+  .note{color:#7a89a8;font-size:13.5px;margin-top:15px;line-height:1.6}
+  .pro{position:relative;overflow:hidden;color:#fff;border:0;box-shadow:var(--shadow);background:radial-gradient(460px 260px at 96% -20%,rgba(255,92,138,.48),transparent 62%),linear-gradient(148deg,var(--navy2),var(--navy) 68%)}
+  .pro p{color:#d9e3f5;line-height:1.68}
+  .model{color:#33456b;line-height:1.72;background:linear-gradient(160deg,#fbfcff,#f4f7fe);border:1px solid #e6edf9;border-left:5px solid var(--rose);border-radius:18px;padding:21px;font-size:15px}
+  footer{text-align:center;color:#7a89a8;font-size:14px;line-height:1.85;padding:12px 20px 46px}
+  footer a{color:#35507f;font-weight:640;text-decoration:none}
+  footer a:hover{color:var(--wine2);text-decoration:underline}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -72,13 +88,12 @@
     <span class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="7.5" width="18" height="12" rx="2.5" fill="#fff"/><path d="M9 7.5V6a3 3 0 0 1 3-3h0a3 3 0 0 1 3 3v1.5" stroke="#fff" stroke-width="2"/><path d="m8.6 13.4 2.3 2.3 4.5-4.7" stroke="#15965c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     <span><b>Mon Suivi Pro</b><small>Ton suivi de candidatures, gratuit</small></span>
   </a>
-  <a class="home-link" href="/campagne.html">Lancer mes candidatures</a>
   <a class="home-link" href="/">← Accueil</a>
 </div></div>
 <main>
   <div class="page-head">
     <h1>Mon suivi de candidatures</h1>
-    <p>Ajoute chaque candidature envoyée, ou prépare ta campagne dans <a href="/campagne.html">Lancer mes candidatures</a> : lettres personnalisées à valider, envoi depuis ta messagerie, puis relance calculée 10 jours après l'envoi.</p>
+    <p>Ajoute chaque candidature envoyée, suis son statut, et relance au bon moment : 10 jours après l'envoi, elle passe en « À relancer ».</p>
   </div>
   <div class="stats">
     <div class="stat"><b id="st-total">0</b><span>candidatures</span></div>
@@ -150,7 +165,7 @@
   <section class="card pro">
     <h2>Mon Suivi Pro — formule Pro bientôt</h2>
     <p>La version gratuite couvre jusqu'à 10 candidatures sur cet appareil. La formule Pro ajoutera : candidatures illimitées, suivi synchronisé entre téléphone et ordinateur, rappels automatiques de relance, modèles d'e-mails personnalisés, résumé pour ton école et statistiques complètes.</p>
-    <p><a class="btn" href="/#acces" style="display:inline-block;text-decoration:none">Je veux être prévenu du lancement Pro</a></p>
+    <p><a class="btn" href="/#acces" style="display:inline-block;text-decoration:none">Je veux être prévenu de l'ouverture Pro</a></p>
   </section>
 
   <section class="card">
@@ -210,7 +225,7 @@
       var meta = [it.type, it.ville, it.date ? 'envoyée le ' + fmt(it.date) : '',
         (it.statut === 'envoyee' && r) ? 'relance le ' + r.toLocaleDateString('fr-FR') : '',
         it.contact, it.notes].filter(Boolean).map(esc).join(' · ');
-      return '<div class="item"><h3>' + esc(it.entreprise) + (it.poste ? ' — ' + esc(it.poste) : '') + '</h3>' +
+      return '<div class="item' + (isRelanceDue(it) ? ' due' : '') + '"><h3>' + esc(it.entreprise) + (it.poste ? ' — ' + esc(it.poste) : '') + '</h3>' +
         '<div class="meta">' + meta + '</div>' +
         '<span class="badge ' + st[1] + '">' + st[0] + '</span>' +
         '<div class="actions">' +
