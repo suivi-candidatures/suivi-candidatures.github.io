@@ -6,58 +6,94 @@
 <title>Mon Suivi Pro — Mon suivi de candidatures</title>
 <meta name="description" content="Ton suivi de candidatures étudiantes : employeurs contactés, statuts, relances au bon moment.">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fb; color: #14213d; }
-  header { display: flex; align-items: center; gap: 12px; padding: 18px 20px; max-width: 960px; margin: 0 auto; }
-  .logo { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #7a1f3d, #a4133c); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; }
-  .brand { font-weight: 800; font-size: 20px; }
-  .brand small { display: block; font-weight: 500; font-size: 13px; color: #5b6b8c; }
-  main { max-width: 960px; margin: 0 auto; padding: 8px 20px 40px; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin-bottom: 18px; }
-  .stat { background: #fff; border-radius: 18px; padding: 18px; box-shadow: 0 2px 10px rgba(20,33,61,.06); }
-  .stat b { font-size: 28px; display: block; }
-  .stat span { color: #5b6b8c; font-size: 14px; }
-  .card { background: #fff; border-radius: 24px; padding: 26px; box-shadow: 0 2px 10px rgba(20,33,61,.06); margin-bottom: 18px; }
-  h2 { font-size: 20px; margin-bottom: 14px; }
-  label { display: block; font-weight: 600; font-size: 14px; margin: 14px 0 6px; }
-  input, select, textarea { width: 100%; padding: 12px 14px; border: 1.5px solid #d5ddef; border-radius: 12px; font-size: 16px; font-family: inherit; background: #fbfcff; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
-  .btn { background: #a4133c; color: #fff; border: 0; border-radius: 999px; padding: 13px 26px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 18px; }
-  .btn.secondary { background: #eef2fa; color: #35507f; }
-  .item { border: 1.5px solid #e3eaf6; border-radius: 18px; padding: 18px; margin-bottom: 12px; }
-  .item h3 { font-size: 17px; }
-  .item .meta { color: #5b6b8c; font-size: 14px; margin-top: 4px; line-height: 1.5; }
-  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-top: 8px; }
-  .b-envoyee { background: #e8eefb; color: #35507f; }
-  .b-relance { background: #fdeeda; color: #9a5b00; }
-  .b-entretien { background: #e2f5e9; color: #177245; }
-  .b-refus { background: #fde7ec; color: #a4133c; }
-  .b-acceptee { background: #d9f2e2; color: #0d6e3f; }
-  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .actions button { border: 0; border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600; cursor: pointer; background: #eef2fa; color: #35507f; }
-  .actions button.danger { background: #fde7ec; color: #a4133c; }
-  .empty { color: #7a89a8; line-height: 1.6; }
-  .note { color: #7a89a8; font-size: 13.5px; margin-top: 12px; line-height: 1.55; }
-  footer { text-align: center; color: #7a89a8; font-size: 14px; padding: 10px 20px 40px; }
-  footer a { color: #35507f; }
+  :root{--navy:#101f42;--navy2:#16295a;--ink:#14213d;--muted:#52648a;--soft:#eef2fb;--line:#dbe4f4;--wine:#a4133c;--wine2:#c21847;--green:#15965c;--bg:#f6f8fd;--shadow-sm:0 4px 18px rgba(16,31,66,.07)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  :focus-visible{outline:3px solid #7fb0ff;outline-offset:3px;border-radius:8px}
+  .topbar{position:sticky;top:0;z-index:20;background:rgba(246,248,253,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:960px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;gap:14px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;margin-right:auto}
+  .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(140deg,var(--wine),#6d1230);display:grid;place-items:center;flex:none}
+  .brand b{font-size:19px;display:block;line-height:1.1}
+  .brand small{color:var(--muted);font-size:12.5px;font-weight:550}
+  .home-link{font-weight:700;color:var(--muted);text-decoration:none;font-size:15px}
+  .home-link:hover{color:var(--ink)}
+  main{max-width:960px;margin:0 auto;padding:24px 20px 40px}
+  .page-head{margin-bottom:20px}
+  .page-head h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.6px}
+  .page-head p{color:var(--muted);margin-top:8px;line-height:1.6;font-size:16px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:16px}
+  .stat{background:#fff;border-radius:18px;padding:18px;box-shadow:var(--shadow-sm);border:1px solid #e8eef9}
+  .stat b{font-size:30px;display:block;letter-spacing:-.5px}
+  .stat span{color:var(--muted);font-size:14px;font-weight:600}
+  .stat.alert b{color:#b96a00}
+  .limit{background:#fff;border:1px solid #e8eef9;border-radius:18px;padding:16px 18px;box-shadow:var(--shadow-sm);margin-bottom:18px}
+  .limit-top{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;font-weight:700;margin-bottom:10px}
+  .limit-top span{color:var(--muted);font-weight:600}
+  .bar{height:10px;background:var(--soft);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#3ddc84);border-radius:999px;transition:width .3s}
+  .card{background:#fff;border-radius:24px;padding:26px;box-shadow:var(--shadow-sm);border:1px solid #e8eef9;margin-bottom:18px}
+  h2{font-size:20px;margin-bottom:6px;letter-spacing:-.3px}
+  .card .sub{color:var(--muted);font-size:14.5px;line-height:1.55;margin-bottom:8px}
+  label{display:block;font-weight:700;font-size:14px;margin:16px 0 7px}
+  input,select,textarea{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:13px;font-size:16px;font-family:inherit;background:#fbfcff}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:#35507f;background:#fff}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.row{grid-template-columns:1fr}.brand small{display:none}}
+  .btn{background:var(--wine2);color:#fff;border:0;border-radius:999px;padding:14px 28px;font-size:16px;font-weight:750;cursor:pointer;margin-top:20px}
+  .btn:hover{background:var(--wine)}
+  .btn.secondary{background:var(--soft);color:#35507f}
+  .item{border:1.5px solid #e6edf9;border-radius:18px;padding:18px;margin-bottom:12px;background:#fff}
+  .item.due{border-color:#ffd9a3;background:#fffaf2}
+  .item h3{font-size:17px}
+  .item .meta{color:var(--muted);font-size:14px;margin-top:5px;line-height:1.55}
+  .badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:800;margin-top:10px}
+  .b-envoyee{background:#e8eefb;color:#35507f}.b-relance{background:#fff1de;color:#b96a00}
+  .b-entretien{background:#e1f5e9;color:#177245}.b-refus{background:#fde7ec;color:var(--wine)}
+  .b-acceptee{background:#d9f2e2;color:#0d6e3f}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .actions button{border:0;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer;background:var(--soft);color:#35507f}
+  .actions button:hover{background:#e0e9fa}
+  .actions button.danger{background:#fde7ec;color:var(--wine)}
+  .empty{color:var(--muted);line-height:1.65;background:var(--bg);border:1.5px dashed var(--line);border-radius:16px;padding:20px;text-align:center}
+  .note{color:#7a89a8;font-size:13.5px;margin-top:14px;line-height:1.55}
+  .pro{background:linear-gradient(150deg,var(--navy2),var(--navy));color:#fff;border:0}
+  .pro p{color:#d7e0f2;line-height:1.65}
+  .pro .btn{background:var(--wine2)}
+  .model{color:#33456b;line-height:1.7;background:var(--bg);border:1px solid #e8eef9;border-radius:16px;padding:20px;font-size:15px}
+  footer{text-align:center;color:#7a89a8;font-size:14px;line-height:1.8;padding:10px 20px 44px}
+  footer a{color:#35507f;font-weight:600}
+  @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">💼</div>
-  <div class="brand">Mon Suivi Pro<small>Ton suivi de candidatures, gratuit</small></div>
-</header>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="/">
+    <span class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="7.5" width="18" height="12" rx="2.5" fill="#fff"/><path d="M9 7.5V6a3 3 0 0 1 3-3h0a3 3 0 0 1 3 3v1.5" stroke="#fff" stroke-width="2"/><path d="m8.6 13.4 2.3 2.3 4.5-4.7" stroke="#15965c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span><b>Mon Suivi Pro</b><small>Ton suivi de candidatures, gratuit</small></span>
+  </a>
+  <a class="home-link" href="/">← Accueil</a>
+</div></div>
 <main>
+  <div class="page-head">
+    <h1>Mon suivi de candidatures</h1>
+    <p>Ajoute chaque candidature envoyée : Mon Suivi Pro calcule ta date de relance, 10 jours après l'envoi, et te montre qui relancer aujourd'hui.</p>
+  </div>
   <div class="stats">
     <div class="stat"><b id="st-total">0</b><span>candidatures</span></div>
     <div class="stat"><b id="st-attente">0</b><span>en attente</span></div>
-    <div class="stat"><b id="st-relances">0</b><span>relances à faire</span></div>
+    <div class="stat alert"><b id="st-relances">0</b><span>relances à faire</span></div>
     <div class="stat"><b id="st-entretiens">0</b><span>entretiens</span></div>
   </div>
 
+  <div class="limit" aria-label="Utilisation de la formule gratuite">
+    <div class="limit-top"><span>Formule gratuite</span><span id="limit-text">0 / 10 candidatures</span></div>
+    <div class="bar"><i id="limit-bar"></i></div>
+  </div>
+
   <section class="card">
-    <h2>➕ Ajouter une candidature</h2>
+    <h2>Ajouter une candidature</h2>
+    <p class="sub">L'entreprise et la date d'envoi suffisent pour commencer. Le reste t'aidera le jour de l'entretien.</p>
     <form id="add-form">
       <div class="row">
         <div>
@@ -103,21 +139,23 @@
   </section>
 
   <section class="card">
-    <h2>📋 Mes candidatures</h2>
+    <h2>Mes candidatures</h2>
+    <p class="sub">Les relances du jour apparaissent en premier, en orange.</p>
     <div id="list"></div>
     <p class="empty" id="empty">Aucune candidature pour le moment. Ajoute la première ci-dessus : entreprise, poste, date d'envoi. Mon Suivi Pro te dira quand relancer, 10 jours après l'envoi.</p>
     <button class="btn secondary" id="export-btn" type="button">Exporter mon suivi (CSV)</button>
   </section>
 
-  <section class="card" style="background:#14264d;color:#fff">
-    <h2>⭐ Mon Suivi Pro — formule Pro bientôt</h2>
-    <p style="color:#d7e0f2;line-height:1.65">La version gratuite couvre jusqu'à 10 candidatures sur cet appareil. La formule Pro ajoutera : candidatures illimitées, suivi synchronisé entre téléphone et ordinateur, rappels automatiques de relance, modèles d'e-mails personnalisés, résumé pour ton école et statistiques complètes.</p>
-    <p style="margin-top:16px"><a href="/#acces" style="display:inline-block;background:#c21847;color:#fff;text-decoration:none;font-weight:700;padding:13px 26px;border-radius:999px">Je veux être prévenu du lancement Pro</a></p>
+  <section class="card pro">
+    <h2>Mon Suivi Pro — formule Pro bientôt</h2>
+    <p>La version gratuite couvre jusqu'à 10 candidatures sur cet appareil. La formule Pro ajoutera : candidatures illimitées, suivi synchronisé entre téléphone et ordinateur, rappels automatiques de relance, modèles d'e-mails personnalisés, résumé pour ton école et statistiques complètes.</p>
+    <p><a class="btn" href="/#acces" style="display:inline-block;text-decoration:none">Je veux être prévenu du lancement Pro</a></p>
   </section>
 
   <section class="card">
-    <h2>✉️ Modèle d'e-mail de relance</h2>
-    <p class="empty" style="color:#33456b">Bonjour,<br><br>Je me permets de revenir vers vous au sujet de ma candidature envoyée le [date] pour [poste]. Toujours très intéressé(e) par cette opportunité, je reste disponible pour un échange à votre convenance.<br><br>Je vous remercie pour votre attention et vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.<br>[Ton prénom et nom] — [ton téléphone]</p>
+    <h2>Modèle d'e-mail de relance</h2>
+    <p class="sub">Court, poli, prêt à personnaliser avec la date, le poste et ton nom.</p>
+    <p class="model">Bonjour,<br><br>Je me permets de revenir vers vous au sujet de ma candidature envoyée le [date] pour [poste]. Toujours très intéressé(e) par cette opportunité, je reste disponible pour un échange à votre convenance.<br><br>Je vous remercie pour votre attention et vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.<br>[Ton prénom et nom] — [ton téléphone]</p>
     <button class="btn secondary" id="copy-btn" type="button">Copier le modèle</button>
   </section>
 </main>
@@ -158,6 +196,7 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  var FREE_LIMIT = 10;
   function render() {
     var list = document.getElementById('list');
     document.getElementById('empty').style.display = items.length ? 'none' : 'block';
@@ -185,8 +224,9 @@
     document.getElementById('st-attente').textContent = items.filter(function (i) { return i.statut === 'envoyee'; }).length;
     document.getElementById('st-relances').textContent = items.filter(isRelanceDue).length;
     document.getElementById('st-entretiens').textContent = items.filter(function (i) { return i.statut === 'entretien'; }).length;
+    document.getElementById('limit-text').textContent = items.length + ' / ' + FREE_LIMIT + ' candidatures';
+    document.getElementById('limit-bar').style.width = Math.min(100, items.length / FREE_LIMIT * 100) + '%';
   }
-  var FREE_LIMIT = 10;
   document.getElementById('add-form').addEventListener('submit', function (e) {
     e.preventDefault();
     if (items.length >= FREE_LIMIT) {
